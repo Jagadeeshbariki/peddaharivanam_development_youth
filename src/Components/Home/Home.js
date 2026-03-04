@@ -1,7 +1,10 @@
 import React from 'react';
 import styles from './Home.module.css';
+import AboutData from '../About/AboutConfig.json';
 
 const Home = () => {
+  const whyWeStartedStory = AboutData?.[0]?.history?.[0]?.p;
+
   return (
     <div className={`${styles.HomeContainer}`}>
       <div className={styles.ShowcaseVideo}>
@@ -41,6 +44,11 @@ const Home = () => {
         <div className={`${styles.secondSectionImg}`}>
          <img src="https://res.cloudinary.com/dbohmpxko/image/upload/v1729676502/YouthImage_mlnrky.png" alt='Youth Discussion' />
         </div>
+      </div>
+
+      <div className={styles.WhyWeStartedSection}>
+        <h2>Why We Started</h2>
+        <p>{whyWeStartedStory}</p>
       </div>
     </div>
   )
